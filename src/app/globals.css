@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Kloof Golf Estate Brand Palette — Blue, Green & Cream White */
+  --color-estate-green: #21463a;
+  --color-estate-green-dark: #163128;
+  --color-estate-green-light: #3b745d;
+  --color-estate-green-wash: #eef3f0;
+
+  --color-highveld-blue: #1a3a52;
+  --color-highveld-blue-dark: #12293b;
+  --color-mist-blue: #7ba8bc;
+  --color-mist-blue-light: #dce9ee;
+  --color-mist-blue-wash: #eff5f7;
+
+  --color-cream: #fbf9f4;
+  --color-cream-dark: #f2efe7;
+  --color-cream-border: #e3ddd0;
+  --color-ink: #1c2422;
+  --color-ink-muted: #50605b;
+
+  /* Typography */
+  --font-serif: var(--font-baskervville), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-montserrat), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #fbf9f4;
+  color: #1c2422;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fbf9f4;
+  color: #1c2422;
+  font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle selection matching brand colors */
+::selection {
+  background-color: #7ba8bc55;
+  color: #163128;
+}
+
+/* Refined serif heading utility */
+.font-editorial {
+  font-family: var(--font-baskervville), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+/* Subtle animated Ken Burns effect for hero atmosphere */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-0.6%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+}
+
+/* Smooth horizontal hide-scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
